@@ -469,24 +469,6 @@ else:
     st.info("XGBoost model file not found.")
 
 
-st.header("Research Limitations")
-
-st.markdown("""
-- Current research focuses on a single stock: RELIANCE.NS.
-- Historical predictive performance is weak and does not establish a reliable predictive edge.
-- Transaction costs are assumed at 0.10% per one-way position change.
-- Slippage, market impact, taxes and liquidity constraints are not fully modeled.
-- Walk-forward results are historical simulations, not live trading results.
-- The current strategy has not demonstrated positive risk-adjusted returns.
-""")
-
-st.info(
-    "Research conclusion: AlphaLens showed lower historical volatility "
-    "and maximum drawdown than Buy & Hold in the evaluated period, "
-    "but did not outperform it in total return or Sharpe ratio."
-)
-
-
 st.header("Download Research Data")
 
 d1, d2, d3 = st.columns(3)
