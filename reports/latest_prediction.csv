@@ -1,0 +1,2 @@
+Date,Ticker,Prediction,Probability_UP,Model,Model_Retrained
+2026-12-17,RELIANCE.NS,UP,0.678,XGBoost,False
