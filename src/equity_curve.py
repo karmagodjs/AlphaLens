@@ -44,7 +44,7 @@ for name, position in positions.items():
     plt.plot(df["Date"], equity, label=name)
 
 plt.axhline(1, linestyle="--", linewidth=1)
-plt.title("AlphaLens — Walk-Forward Equity Curve")
+plt.title("AlphaLens - Walk-Forward Equity Curve")
 plt.xlabel("Date")
 plt.ylabel("Portfolio Growth (Initial Capital = 1)")
 plt.legend()

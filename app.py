@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -8,13 +7,9 @@ import joblib
 
 from pathlib import Path
 
-# --------------------------------------------------
-# CONFIGURATION
-# --------------------------------------------------
 
 st.set_page_config(
     page_title="AlphaLens | Quant Research",
-    page_icon="📈",
     layout="wide"
 )
 
@@ -29,10 +24,6 @@ XGB_PATH = ROOT / "models/xgboost.joblib"
 
 TRANSACTION_COST = 0.001
 
-
-# --------------------------------------------------
-# DATA LOADING
-# --------------------------------------------------
 
 @st.cache_data
 def load_csv(path):
@@ -99,11 +90,7 @@ def calculate_metrics(returns, positions):
     }
 
 
-# --------------------------------------------------
-# HEADER
-# --------------------------------------------------
-
-st.title("📈 AlphaLens")
+st.title("AlphaLens")
 st.caption(
     "Machine Learning Based Quantitative Trading Research Platform"
 )
@@ -115,10 +102,6 @@ st.markdown(
 
 st.divider()
 
-
-# --------------------------------------------------
-# CHECK REQUIRED FILES
-# --------------------------------------------------
 
 required_files = [
     BACKTEST_PATH,
@@ -143,10 +126,6 @@ models = load_csv(MODEL_PATH)
 market = load_market_data()
 final_comparison = load_csv(STRATEGY_PATH)
 
-
-# --------------------------------------------------
-# LATEST PREDICTION
-# --------------------------------------------------
 
 st.header("Latest AlphaLens Prediction")
 
@@ -194,11 +173,6 @@ else:
 st.divider()
 
 
-# --------------------------------------------------
-# STRATEGY RECONSTRUCTION
-# --------------------------------------------------
-
-# Align previous-day direction to actual walk-forward dates
 market_close = market.set_index("Date")["Close"]
 
 previous_direction = market_close.pct_change().shift(1)
@@ -226,10 +200,6 @@ for name, positions in strategies.items():
 
     equity_data[name] = metrics["Equity"]
 
-
-# --------------------------------------------------
-# RESEARCH OVERVIEW
-# --------------------------------------------------
 
 st.header("Research Overview")
 
@@ -264,10 +234,6 @@ st.caption(
 
 st.divider()
 
-
-# --------------------------------------------------
-# EQUITY CURVE
-# --------------------------------------------------
 
 st.header("Strategy Performance")
 
@@ -304,10 +270,6 @@ fig.update_layout(
 st.plotly_chart(fig, use_container_width=True)
 
 
-# --------------------------------------------------
-# FINAL STRATEGY COMPARISON
-# --------------------------------------------------
-
 st.header("Final Strategy Comparison")
 
 comparison_display = final_comparison.copy()
@@ -328,10 +290,6 @@ st.caption(
     "and the same assumed transaction cost."
 )
 
-
-# --------------------------------------------------
-# MODEL COMPARISON
-# --------------------------------------------------
 
 st.header("ML Model Comparison")
 
@@ -368,10 +326,6 @@ if "ROC_AUC" in models.columns:
 
     st.plotly_chart(fig2, use_container_width=True)
 
-
-# --------------------------------------------------
-# HISTORICAL SIGNAL ANALYSIS
-# --------------------------------------------------
 
 st.header("Historical Prediction Signals")
 
@@ -441,10 +395,6 @@ st.caption(
 )
 
 
-# --------------------------------------------------
-# RISK ANALYTICS
-# --------------------------------------------------
-
 st.header("Risk Analytics")
 
 risk_data = pd.DataFrame({
@@ -462,10 +412,6 @@ fig4 = px.area(
 
 st.plotly_chart(fig4, use_container_width=True)
 
-
-# --------------------------------------------------
-# FEATURE IMPORTANCE
-# --------------------------------------------------
 
 st.header("Feature Importance")
 
@@ -523,10 +469,6 @@ else:
     st.info("XGBoost model file not found.")
 
 
-# --------------------------------------------------
-# RESEARCH LIMITATIONS
-# --------------------------------------------------
-
 st.header("Research Limitations")
 
 st.markdown("""
@@ -544,10 +486,6 @@ st.info(
     "but did not outperform it in total return or Sharpe ratio."
 )
 
-
-# --------------------------------------------------
-# DOWNLOAD REPORTS
-# --------------------------------------------------
 
 st.header("Download Research Data")
 
@@ -579,5 +517,6 @@ st.divider()
 
 st.caption(
     "AlphaLens | Quantitative Research Project | "
-    "Historical research only — not financial advice."
+    "Historical research only - not financial advice."
 )
+
