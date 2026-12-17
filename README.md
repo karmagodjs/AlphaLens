@@ -164,7 +164,7 @@ AlphaLens provides an interactive Streamlit dashboard featuring:
 
 GitHub: [@karmagodjs](https://github.com/karmagodjs)
 
-Portfolio: [dhruvkumar.in](https://dhruvkumar.in)
+Portfolio: [dhruvkumar.in](https://dhruvkumar-dev.vercel.app/)
 
 ---
 
