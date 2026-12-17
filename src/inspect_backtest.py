@@ -1,4 +1,3 @@
-
 import pandas as pd
 from pathlib import Path
 
@@ -22,3 +21,4 @@ for file in files:
         print(df.head(5).to_string(index=False))
     else:
         print("File not found")
+

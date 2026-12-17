@@ -1,4 +1,3 @@
-
 import numpy as np
 import pandas as pd
 
@@ -14,7 +13,7 @@ REPORT_DIR.mkdir(parents=True, exist_ok=True)
 INITIAL_TRAIN_RATIO = 0.70
 RETRAIN_INTERVAL = 63
 BUY_THRESHOLD = 0.55
-TRADING_COST = 0.001  # 0.10% per one-way transaction
+TRADING_COST = 0.001
 
 df = pd.read_csv(DATA_PATH)
 df["Date"] = pd.to_datetime(df["Date"])
@@ -33,9 +32,6 @@ for start in range(initial_train_size, len(df), RETRAIN_INTERVAL):
 
     end = min(start + RETRAIN_INTERVAL, len(df))
 
-    # Exclude labels whose future outcome is not yet known.
-    # For prediction at row 'start', last usable training
-    # label belongs to row 'start - 2'.
     train_end = start - 1
 
     X_train = X.iloc[:train_end]
@@ -77,12 +73,10 @@ if not predictions:
 
 results = pd.concat(predictions, ignore_index=True)
 
-# Long or cash strategy
 results["position"] = (
     results["probability"] >= BUY_THRESHOLD
 ).astype(int)
 
-# Transaction costs on entry and exit
 results["turnover"] = results["position"].diff().abs()
 results.loc[0, "turnover"] = abs(results.loc[0, "position"])
 
@@ -114,8 +108,6 @@ def calculate_metrics(returns):
         returns.std(ddof=1) * np.sqrt(252)
     )
 
-    # Standard annualized Sharpe ratio.
-    # Assumes zero risk-free rate.
     daily_sharpe = (
         returns.mean() / returns.std(ddof=1)
         if returns.std(ddof=1) > 0 else np.nan
@@ -123,7 +115,6 @@ def calculate_metrics(returns):
 
     sharpe = daily_sharpe * np.sqrt(252)
 
-    # Include initial capital as the starting peak.
     running_peak = np.maximum.accumulate(
         np.insert(equity.to_numpy(), 0, 1.0)
     )[1:]
@@ -162,3 +153,4 @@ comparison.to_csv(
 
 print("\nBacktesting completed!")
 print("Reports saved inside reports/")
+

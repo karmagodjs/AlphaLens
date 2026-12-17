@@ -1,4 +1,3 @@
-
 import pandas as pd
 import numpy as np
 import joblib
@@ -33,10 +32,8 @@ REPORT_DIR = ROOT / "reports"
 MODEL_DIR.mkdir(exist_ok=True)
 REPORT_DIR.mkdir(exist_ok=True)
 
-# Load dataset
 df = pd.read_csv(DATA_PATH)
 
-# Exclude identifiers and future information
 excluded = ["Date", "target", "future_return"]
 
 feature_columns = [
@@ -47,7 +44,6 @@ feature_columns = [
 X = df[feature_columns]
 y = df["target"]
 
-# Chronological split: 70% train, 15% validation, 15% test
 n = len(df)
 
 train_end = int(n * 0.70)
@@ -67,7 +63,6 @@ print("Validation:", X_val.shape)
 print("Test:", X_test.shape)
 
 
-# Models
 models = {
     "Logistic Regression": Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
@@ -113,7 +108,6 @@ for name, model in models.items():
 
     model.fit(X_train, y_train)
 
-    # Validation evaluation
     val_pred = model.predict(X_val)
     val_prob = model.predict_proba(X_val)[:, 1]
 
@@ -121,7 +115,6 @@ for name, model in models.items():
 
     print("Validation AUC:", round(val_auc, 4))
 
-    # Test evaluation
     test_pred = model.predict(X_test)
     test_prob = model.predict_proba(X_test)[:, 1]
 
@@ -147,14 +140,12 @@ for name, model in models.items():
         y_test, test_pred, zero_division=0
     ))
 
-    # Save each trained model
     joblib.dump(
         model,
         MODEL_DIR / f"{name.lower().replace(' ', '_')}.joblib"
     )
 
 
-# Save comparison
 results_df = pd.DataFrame(results)
 
 results_df.to_csv(
@@ -165,3 +156,4 @@ results_df.to_csv(
 print("\nMODEL COMPARISON")
 print(results_df.to_string(index=False))
 print("\nModels and results saved successfully!")
+

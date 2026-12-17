@@ -1,11 +1,9 @@
-
 import pandas as pd
 import numpy as np
 from pathlib import Path
 
 
 def calculate_rsi(series, period=14):
-    """Calculate Relative Strength Index."""
 
     delta = series.diff()
 
@@ -32,23 +30,19 @@ def calculate_rsi(series, period=14):
 
 
 def create_features(df):
-    """Generate quantitative features from OHLCV data."""
 
     df = df.copy()
 
     df = df.sort_values("Date").reset_index(drop=True)
 
-    # 1. Returns
     df["daily_return"] = df["Close"].pct_change()
     df["return_5d"] = df["Close"].pct_change(5)
     df["return_10d"] = df["Close"].pct_change(10)
 
-    # 2. Momentum
     df["momentum_5"] = df["Close"] / df["Close"].shift(5) - 1
     df["momentum_10"] = df["Close"] / df["Close"].shift(10) - 1
     df["momentum_20"] = df["Close"] / df["Close"].shift(20) - 1
 
-    # 3. Volatility
     df["volatility_5"] = (
         df["daily_return"].rolling(5).std()
     )
@@ -61,10 +55,8 @@ def create_features(df):
         df["daily_return"].rolling(20).std()
     )
 
-    # 4. RSI
     df["rsi_14"] = calculate_rsi(df["Close"], 14)
 
-    # 5. MACD
     ema_12 = df["Close"].ewm(
         span=12, adjust=False
     ).mean()
@@ -83,7 +75,6 @@ def create_features(df):
         df["macd"] - df["macd_signal"]
     )
 
-    # 6. Volume indicators
     df["volume_change"] = df["Volume"].pct_change()
 
     volume_avg = df["Volume"].rolling(20).mean()
@@ -92,7 +83,6 @@ def create_features(df):
         df["Volume"] / volume_avg
     )
 
-    # 7. Price structure
     df["high_low_range"] = (
         df["High"] - df["Low"]
     ) / df["Close"]
@@ -101,7 +91,6 @@ def create_features(df):
         df["Close"] - df["Open"]
     ) / df["Open"]
 
-    # Replace infinite values
     df = df.replace([np.inf, -np.inf], np.nan)
 
     return df
@@ -117,7 +106,6 @@ if __name__ == "__main__":
 
     features = create_features(data)
 
-    # Remove rows where rolling indicators are unavailable
     features = features.dropna().reset_index(drop=True)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -131,3 +119,4 @@ if __name__ == "__main__":
 
     print("\nFeature sample:")
     print(features.tail())
+

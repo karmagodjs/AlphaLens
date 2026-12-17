@@ -1,4 +1,3 @@
-
 import pandas as pd
 import numpy as np
 from pathlib import Path
@@ -10,18 +9,15 @@ OUTPUT_PATH = ROOT / "reports/final_strategy_comparison.csv"
 
 COST = 0.001
 
-# Load actual walk-forward predictions
 df = pd.read_csv(BACKTEST_PATH)
 df["Date"] = pd.to_datetime(df["Date"])
 df = df.sort_values("Date").reset_index(drop=True)
 
-# Use the actual backtest period
 data_path = ROOT / "data/processed/RELIANCE_ml_dataset.csv"
 market = pd.read_csv(data_path)
 market["Date"] = pd.to_datetime(market["Date"])
 market = market.sort_values("Date").reset_index(drop=True)
 
-# Align market data to actual backtest signal dates
 df = df.merge(
     market[["Date", "Close"]],
     on="Date",
@@ -34,7 +30,6 @@ if df["Close"].isna().any():
 
 returns = df["future_return"].to_numpy()
 
-# Reconstruct previous-day direction using data available at signal date
 previous_direction = (
     market.set_index("Date")["Close"]
     .pct_change()
@@ -105,3 +100,4 @@ print("\nFINAL STRATEGY COMPARISON")
 print(result_df.round(4).to_string(index=False))
 
 print("\nSaved:", OUTPUT_PATH)
+

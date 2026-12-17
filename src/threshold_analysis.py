@@ -1,4 +1,3 @@
-
 import pandas as pd
 import numpy as np
 import joblib
@@ -29,7 +28,6 @@ y_train = y.iloc[:train_end]
 X_val = X.iloc[train_end:val_end]
 y_val = y.iloc[train_end:val_end]
 
-# Fit only on training data
 from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
@@ -82,3 +80,4 @@ output_path.parent.mkdir(exist_ok=True, parents=True)
 result_df.to_csv(output_path, index=False)
 
 print("\nSaved:", output_path)
+

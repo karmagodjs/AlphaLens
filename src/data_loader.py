@@ -1,4 +1,3 @@
-
 import yfinance as yf
 import pandas as pd
 from pathlib import Path
@@ -43,3 +42,4 @@ if __name__ == "__main__":
     data = download_stock_data()
     print(data.head())
     print(data.tail())
+

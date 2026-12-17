@@ -1,4 +1,3 @@
-
 import pandas as pd
 import numpy as np
 
@@ -25,7 +24,6 @@ test = df.iloc[val_end:].copy()
 
 y_true = test["target"]
 
-# Baseline 1: Always predict the majority class
 majority_class = int(
     df.iloc[:train_end]["target"].mode()[0]
 )
@@ -34,8 +32,6 @@ majority_predictions = np.full(
     len(test), majority_class
 )
 
-# Baseline 2: Previous day's direction
-# Uses only information available before the signal date.
 previous_direction = (
     df["Close"].pct_change().shift(1)
 )
@@ -77,3 +73,4 @@ output_path.parent.mkdir(exist_ok=True, parents=True)
 result_df.to_csv(output_path, index=False)
 
 print("\nSaved:", output_path)
+

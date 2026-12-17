@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import joblib
@@ -22,15 +21,12 @@ def generate_prediction():
             "Trained XGBoost model not found. Train the model first."
         )
 
-    # Load latest features and trained model
     df = pd.read_csv(FEATURES_PATH)
     model = joblib.load(MODEL_PATH)
 
-    # Remove columns not used during training
     excluded = ["Date", "target", "future_return"]
     X = df.drop(columns=excluded, errors="ignore")
 
-    # Match the exact training feature names and order
     if hasattr(model, "feature_names_in_"):
         expected_features = list(model.feature_names_in_)
 
@@ -43,7 +39,6 @@ def generate_prediction():
 
         X = X[expected_features]
 
-    # Select latest row with valid features
     valid = X.replace([np.inf, -np.inf], np.nan).notna().all(axis=1)
     valid_indices = X.index[valid]
 
@@ -53,7 +48,6 @@ def generate_prediction():
     latest_index = valid_indices[-1]
     latest_X = X.loc[[latest_index]]
 
-    # Generate prediction
     prediction = int(model.predict(latest_X)[0])
     probability = float(model.predict_proba(latest_X)[0][1])
 
@@ -76,3 +70,4 @@ def generate_prediction():
 
 if __name__ == "__main__":
     generate_prediction()
+

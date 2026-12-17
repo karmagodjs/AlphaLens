@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import pandas as pd
@@ -14,7 +13,6 @@ def update_market_data():
 
     print(f"Fetching latest data for {TICKER}...")
 
-    # Fetch recent trading sessions
     latest = yf.download(
         TICKER,
         period="10d",
@@ -26,13 +24,11 @@ def update_market_data():
     if latest.empty:
         raise RuntimeError("No market data received from Yahoo Finance.")
 
-    # Handle yfinance MultiIndex columns
     if isinstance(latest.columns, pd.MultiIndex):
         latest.columns = latest.columns.get_level_values(0)
 
     latest = latest.reset_index()
 
-    # Standardize column names
     latest.columns = [str(col).replace(" ", "") for col in latest.columns]
 
     required = ["Date", "Open", "High", "Low", "Close", "Volume"]
@@ -70,3 +66,4 @@ def update_market_data():
 
 if __name__ == "__main__":
     update_market_data()
+
