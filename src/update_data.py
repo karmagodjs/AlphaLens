@@ -34,12 +34,12 @@ def update_market_data():
     required = ["Date", "Open", "High", "Low", "Close", "Volume"]
     latest = latest[required]
 
-    latest["Date"] = pd.to_datetime(latest["Date"]).dt.tz_localize(None)
+    latest["Date"] = pd.to_datetime(latest["Date"], utc=True).dt.tz_convert(None)
 
     if DATA_PATH.exists():
         historical = pd.read_csv(DATA_PATH)
         historical["Date"] = pd.to_datetime(
-            historical["Date"]
+            historical["Date"], utc=True
         ).dt.tz_localize(None)
 
         combined = pd.concat(
