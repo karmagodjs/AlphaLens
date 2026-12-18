@@ -9,6 +9,7 @@ OUTPUT_PATH = ROOT / "data/processed/RELIANCE_ml_dataset.csv"
 
 df = pd.read_csv(INPUT_PATH)
 df["Date"] = pd.to_datetime(df["Date"])
+df = df.sort_values("Date").reset_index(drop=True)
 
 df["future_return"] = (
     df["Open"].shift(-2) / df["Open"].shift(-1) - 1

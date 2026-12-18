@@ -1,0 +1,38 @@
+{
+    "selected_model": "Logistic Regression",
+    "selection_metric": "Validation ROC-AUC",
+    "validation_auc": 0.53671826625387,
+    "test_metrics": {
+        "Accuracy": 0.5604395604395604,
+        "Precision": 0.5217391304347826,
+        "Recall": 0.2926829268292683,
+        "F1": 0.375,
+        "ROC_AUC": 0.5286585365853659
+    },
+    "training_rows": 1213,
+    "features": [
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume",
+        "daily_return",
+        "return_5d",
+        "return_10d",
+        "momentum_5",
+        "momentum_10",
+        "momentum_20",
+        "volatility_5",
+        "volatility_10",
+        "volatility_20",
+        "rsi_14",
+        "macd",
+        "macd_signal",
+        "macd_histogram",
+        "volume_change",
+        "volume_ratio",
+        "high_low_range",
+        "close_open_return"
+    ],
+    "production_model_refit_on_all_data": true
+}

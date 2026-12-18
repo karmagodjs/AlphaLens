@@ -1,61 +1,60 @@
+
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-df = pd.read_csv(ROOT / "reports/backtest_results.csv")
-market = pd.read_csv(ROOT / "data/processed/RELIANCE_ml_dataset.csv")
+INPUT_PATH = ROOT / "reports/portfolio_daily_returns.csv"
+OUTPUT_PATH = ROOT / "reports/equity_curve.png"
+
+if not INPUT_PATH.exists():
+    raise FileNotFoundError(
+        "Portfolio returns missing. Run src/backtesting.py first."
+    )
+
+df = pd.read_csv(INPUT_PATH)
 
 df["Date"] = pd.to_datetime(df["Date"])
-market["Date"] = pd.to_datetime(market["Date"])
-
-market = market.sort_values("Date").set_index("Date")
-
-previous_direction = (
-    market["Close"].pct_change().shift(1)
-)
-
 df = df.sort_values("Date").reset_index(drop=True)
 
-df["previous_position"] = (
-    df["Date"].map(previous_direction).fillna(0) > 0
-).astype(int)
+strategies = [
+    "AlphaLens",
+    "Buy & Hold",
+    "Previous Day Direction",
+    "Always Cash"
+]
 
-cost = 0.001
-returns = df["future_return"].to_numpy()
+plt.figure(figsize=(13, 7))
 
-positions = {
-    "AlphaLens": df["position"].to_numpy(),
-    "Buy & Hold": np.ones(len(df)),
-    "Previous Day Direction": df["previous_position"].to_numpy(),
-    "Always Cash": np.zeros(len(df))
-}
+for name in strategies:
+    returns = df[name].fillna(0)
+    equity = (1 + returns).cumprod()
 
-plt.figure(figsize=(12, 6))
-
-for name, position in positions.items():
-    turnover = np.abs(np.diff(position, prepend=0))
-    strategy_returns = position * returns - turnover * cost
-
-    equity = np.cumprod(1 + strategy_returns)
-
-    plt.plot(df["Date"], equity, label=name)
+    plt.plot(
+        df["Date"],
+        equity,
+        label=name,
+        linewidth=2
+    )
 
 plt.axhline(1, linestyle="--", linewidth=1)
-plt.title("AlphaLens - Walk-Forward Equity Curve")
+
+plt.title(
+    "AlphaLens - Single Position Walk-Forward Equity Curve"
+)
+
 plt.xlabel("Date")
-plt.ylabel("Portfolio Growth (Initial Capital = 1)")
+plt.ylabel("Portfolio Value (Initial Capital = 1)")
+
 plt.legend()
 plt.grid(alpha=0.3)
 plt.tight_layout()
 
-output = ROOT / "reports/equity_curve.png"
-output.parent.mkdir(parents=True, exist_ok=True)
+OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-plt.savefig(output, dpi=300)
+plt.savefig(OUTPUT_PATH, dpi=300)
 plt.show()
 
-print("Saved:", output)
-
+print("Equity curve saved:", OUTPUT_PATH)
