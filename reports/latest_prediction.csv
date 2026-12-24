@@ -1,2 +1,2 @@
 Date,Ticker,Prediction,Probability_UP,Model,Model_Retrained
-2026-12-23,RELIANCE.NS,DOWN,0.4968,Logistic Regression,False
+2026-12-24,RELIANCE.NS,UP,0.5866,Logistic Regression,False
